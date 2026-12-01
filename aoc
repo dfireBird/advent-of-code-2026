@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+    printf 'usage: %s DAY\n' "${0##*/}" >&2
+    printf '  DAY  puzzle day number (1-25)\n' >&2
+    exit 2
+}
+
+if [[ $# -ne 1 ]]; then
+    usage
+fi
+
+if [[ ! "$1" =~ ^[0-9]+$ ]]; then
+    printf 'error: DAY must be a number, got: %s\n' "$1" >&2
+    usage
+fi
+
+day_number=$((10#$1))
+if (( day_number < 1 || day_number > 25 )); then
+    printf 'error: DAY must be between 1 and 25, got: %d\n' "$day_number" >&2
+    exit 2
+fi
+
+day=$(printf '%02d' "$day_number")
+day_module="$ROOT/day${day}.scm"
+
+if [[ ! -f "$day_module" ]]; then
+    printf 'error: no module for day %s (expected %s)\n' "$day" "$day_module" >&2
+    exit 2
+fi
+
+cd "$ROOT"
+exec guile -L "$ROOT" "$ROOT/run.scm" "$day"
