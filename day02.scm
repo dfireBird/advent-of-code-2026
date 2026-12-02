@@ -10,13 +10,6 @@
                       (#\b . 2)
                       (#\v . 1)))
 
-(define color-score-2 '((#\o . 5)
-                        (#\y . 4)
-                        (#\g . 3)
-                        (#\b . 2)
-                        (#\v . 1)
-                        (#\r . 0)))
-
 (define (distance-mod dist)
   (let ((value (modulo dist 6)))
     (if (eq? value 0) 6 value)))
@@ -40,5 +33,5 @@
   (part1
    (sort input (λ (x y)
                  (<
-                  (assoc-ref color-score-2 x)
-                  (assoc-ref color-score-2 y))))))
+                  (modulo (assoc-ref color-score x) 6)
+                  (modulo (assoc-ref color-score y) 6))))))
